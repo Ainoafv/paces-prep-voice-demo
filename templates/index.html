@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PACES Prep — Simulated Patient (Voice Demo)</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">🩺</span>
+      <div>
+        <h1>PACES Prep</h1>
+        <p>Real-time voice consultation with an AI simulated patient</p>
+      </div>
+    </div>
+    <span class="pill" id="status-pill">Select a case</span>
+  </header>
+
+  <!-- CASE PICKER -->
+  <section id="case-picker" class="card">
+    <h2>Choose a station</h2>
+    <div class="cases" id="cases">
+      {% for c in cases %}
+      <button class="case" data-id="{{ c.id }}">
+        <span class="case-station">{{ c.station }}</span>
+        <span class="case-title">{{ c.title }}</span>
+        <span class="case-summary">{{ c.summary }}</span>
+      </button>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- CONSULTATION -->
+  <section id="consult" class="card hidden">
+    <div class="consult-head">
+      <div>
+        <h2 id="consult-title">Consultation</h2>
+        <p id="consult-station" class="muted"></p>
+      </div>
+      <button id="end-btn" class="btn ghost">End &amp; get feedback</button>
+    </div>
+
+    <div id="transcript" class="transcript"></div>
+
+    <div class="mic-row">
+      <button id="mic-btn" class="mic">
+        <span class="mic-icon">🎤</span>
+        <span id="mic-label">Hold to talk</span>
+      </button>
+      <p class="hint">Hold the button, speak as the doctor, release to send. The patient replies in voice.</p>
+    </div>
+  </section>
+
+  <!-- FEEDBACK -->
+  <section id="feedback" class="card hidden">
+    <h2>PACES-style feedback</h2>
+    <p id="fb-overall" class="fb-overall"></p>
+    <div id="fb-domains" class="fb-domains"></div>
+    <div class="fb-cols">
+      <div>
+        <h3>Did well</h3>
+        <ul id="fb-did-well"></ul>
+      </div>
+      <div>
+        <h3>To improve</h3>
+        <ul id="fb-improve"></ul>
+      </div>
+    </div>
+    <button id="restart-btn" class="btn">New consultation</button>
+  </section>
+
+  <audio id="player" hidden></audio>
+  <footer class="foot">Demo · Whisper STT + GPT patient persona + TTS · production uses LiveKit WebRTC + ElevenLabs</footer>
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
